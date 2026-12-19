@@ -80,6 +80,8 @@ python benchmarks/longmemeval_eval.py --mode test \
     --results-out benchmarks/results_ft300_direct.json
 ```
 
+The FT-300 weights are not in this repository, and two different models carry the name; see [`results/sprint_0p99/kaggle_bundle_bi/WEIGHTS.md`](results/sprint_0p99/kaggle_bundle_bi/WEIGHTS.md).
+
 A cross-encoder rerank stage (R@1 lift) is on the v0.4 roadmap, a JSON capture is not yet committed.
 
 ## Usage (planned API)
