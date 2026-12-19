@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
 from adaptmem.miner import CorpusEntry, HardNegativeMiner
 from adaptmem.types import LabelledQuery, RetrievalHit, TrainConfig
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
 
 
 class AdaptMem:
@@ -31,7 +34,7 @@ class AdaptMem:
         model_kwargs: dict[str, Any] | None = None,
     ):
         self.base_model_name = base_model
-        self._model = None
+        self._model: SentenceTransformer | None = None
         self._corpus: list[CorpusEntry] = []
         self._embeddings: np.ndarray[Any, Any] | None = None
         self.rerank_enabled = rerank
