@@ -24,13 +24,15 @@ The `Makefile` (`MODEL_300`), the README's direct-evaluation example and
 `benchmarks/structural_memory_eval/chunk_strategy_ablation_ft300.py` name a different
 model, `minilm-lme-ft-300`, whose path is on the original author's machine and which is
 not in this repository either. `PROGRESS.md` lists it as "FT-300 (metis-pair)", 300 train /
-200 test, the source of `benchmarks/results_ft300_direct.json`. Two reports about it, from
-the issue tracker and not re-checked here:
+200 test, the source of `benchmarks/results_ft300_direct.json`. Two reports about it came from the issue tracker:
 
-- the Hugging Face id `nakata-app/minilm-lme-ft-300` does not exist (404), so the numbers in
-  `results_ft300_direct.json` cannot be reproduced without the original weights;
+- the Hugging Face id `nakata-app/minilm-lme-ft-300` cannot be fetched. Checked 2026-12-19:
+  huggingface.co/nakata-app is 404 (no such account); the model id answers 401, Hugging Face's
+  reply for a missing or private repo. So the numbers in `results_ft300_direct.json` cannot be
+  reproduced without the original weights;
 - despite the "lme" in its name, its model card's example sentences are code and scientific
-  text, consistent with the metis-pair corpus rather than LongMemEval.
+  text, consistent with the metis-pair corpus rather than LongMemEval (as reported; the card
+  cannot be read now, so this is not re-checked).
 
 Reproducing either model needs its weights from the original author, or a retrain from a
 committed pair set and seed; neither is in this repository.
