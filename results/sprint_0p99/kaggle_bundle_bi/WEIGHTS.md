@@ -6,7 +6,13 @@ metadata, and its model card. It has **no weight file** (no `model.safetensors`,
 directory cannot measure the fine-tuned encoder. `.gitignore` does not exclude weights; the
 file was never committed. `train_biencoder_ftv4.ipynb` expects the complete directory,
 about 87 MB, as part of the Kaggle input dataset `chat-ce-bi-ftv4`, and that dataset is
-where a complete copy would come from.
+where a complete copy would come from. Who can fetch it is not recorded here: the dataset is the
+original author's, and its visibility on Kaggle is not stated in this repository.
+
+Without the weights the notebook does not stop at its own check: that check (cell 2) looks only
+for `ft-300-base/config.json`, which this copy has, so the run goes on to
+`SentenceTransformer(FT300)` in cell 4, where loading a model with no weight file is expected to
+raise rather than train (not run here).
 
 What the model card in `ft-300-base/README.md` itself states: base
 `sentence-transformers/all-MiniLM-L6-v2`, loss `MultipleNegativesRankingLoss`,
