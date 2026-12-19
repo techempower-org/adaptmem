@@ -9,13 +9,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 CLI = [sys.executable, "-m", "adaptmem.cli"]
 
 
 def _run(args, **kwargs) -> subprocess.CompletedProcess:
     return subprocess.run(
         CLI + args,
+        check=False,  # callers assert on the return code
         capture_output=True,
         text=True,
         cwd=Path(__file__).resolve().parent.parent,
