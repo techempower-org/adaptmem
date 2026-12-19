@@ -10,7 +10,7 @@ from adaptmem.miner import CorpusEntry, HardNegativeMiner
 from adaptmem.types import LabelledQuery, RetrievalHit, TrainConfig
 
 if TYPE_CHECKING:
-    from sentence_transformers import SentenceTransformer
+    from sentence_transformers import CrossEncoder, SentenceTransformer
 
 
 class AdaptMem:
@@ -39,7 +39,7 @@ class AdaptMem:
         self._embeddings: np.ndarray[Any, Any] | None = None
         self.rerank_enabled = rerank
         self.rerank_model_name = rerank_model
-        self._rerank_model = None
+        self._rerank_model: CrossEncoder | None = None
         self.device = device
         self.model_kwargs = model_kwargs or {}
 
@@ -191,6 +191,10 @@ class AdaptMem:
     def save(self, path: str | Path) -> None:
         if self._model is None:
             raise RuntimeError("No model to save. Call .train() or .load() first.")
+        if self._embeddings is None:
+            # np.save(None) writes an object array that load() cannot read back
+            # (np.load refuses pickles by default), so refuse before writing anything.
+            raise RuntimeError("No corpus embeddings to save. Call .train() or .load() first.")
         out = Path(path)
         out.mkdir(parents=True, exist_ok=True)
         self._model.save(str(out / "model"))
@@ -341,7 +345,9 @@ class AdaptMem:
         self._ensure_rerank_model()
         candidates = [self._corpus[i] for i in idx]
         pairs = [(query, c.text) for c in candidates]
-        ce_scores = self._rerank_model.predict(pairs, show_progress_bar=False)
+        ce = self._rerank_model
+        assert ce is not None  # _ensure_rerank_model populates it
+        ce_scores = ce.predict(pairs, show_progress_bar=False)
         ranked = sorted(zip(candidates, ce_scores), key=lambda x: -float(x[1]))
         k = min(top_k, len(ranked))
         return [
