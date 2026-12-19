@@ -213,7 +213,7 @@ class AdaptMem:
         )
 
     @classmethod
-    def load(cls, path: str | Path) -> "AdaptMem":
+    def load(cls, path: str | Path) -> AdaptMem:
         from sentence_transformers import SentenceTransformer
 
         p = Path(path)
