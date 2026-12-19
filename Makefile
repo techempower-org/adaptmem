@@ -11,7 +11,7 @@ MODEL_100 ?= benchmarks/bench-model-100
 RESULTS_100 ?= benchmarks/results_ft100_400.json
 
 # External reference models from metis-pair (300 train / 200 test split). Not in this repository, and not
-# the same artifact as results/sprint_0p99/kaggle_bundle_bi/ft-300-base/: see that directory's WEIGHTS.md.
+# the same artifact as results/sprint_0p99/kaggle_bundle_bi/ft-300-base/: see results/sprint_0p99/kaggle_bundle_bi/WEIGHTS.md.
 SPLIT_300 ?= /Users/macmini/Projects/metis-pair/benchmarks/data/training_300/split_ids.json
 MODEL_300 ?= /Users/macmini/Projects/metis-pair/benchmarks/models/minilm-lme-ft-300
 MODEL_200 ?= /Users/macmini/Projects/metis-pair/benchmarks/models/minilm-lme-ft-200
